@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        li.completed{
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body style="background-color: darkcyan;">
+   
+    <center>
+        <fieldset class="banner" >
+            <h1 style="color: blue; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">TO-DO LIST</h1>
+    
+          <div style="margin-top: 4rem;"> 
+    <input type="text"  placeholder="Enter task" id="task-input"  style="height: 3rem; width: 17rem; border: 2px solid black;">
+    <button id="add-button">ADD TASK</button>
+    <ul id="task-list" ></ul>
+    <button id="delete-items">Delete Items</button>
+          </div> 
+     </fieldset>
+    </center>
+    
+    <script>
+        let TaskInput = document.getElementById('task-input')
+        let AddButton = document.getElementById('add-button')
+        let TaskList = document.getElementById('task-list')
+        let DeleteButton = document.getElementById('delete-items')
+   
+        DeleteButton.style.display = 'none'
+
+        AddButton.addEventListener('click', AddTask)
+    TaskInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') AddTask()
+    })
+
+    function AddTask() {
+      let TaskText = TaskInput.value.trim()
+      if (TaskText === '') return;
+
+      let li = document.createElement('li')
+      li.textContent = TaskText
+
+      li.addEventListener('click', function (e) {
+        e.stopPropagation()
+        li.classList.toggle('completed')
+      })
+
+      let deleteItemButton = document.createElement('button')
+      deleteItemButton.textContent = '❌'
+
+      deleteItemButton.addEventListener('click', function () {
+        TaskList.removeChild(li)
+        if (TaskList.children.length === 0) {
+          DeleteButton.style.display = 'none'
+        }
+      })
+
+      li.appendChild(deleteItemButton)
+      TaskList.appendChild(li)
+      TaskInput.value = ''
+
+      // Show delete button if list has at least one item
+      if (TaskList.children.length > 0) {
+        DeleteButton.style.display = 'inline'
+      }
+    }
+
+    DeleteButton.addEventListener('click', function () {
+      TaskList.innerHTML = ''
+      DeleteButton.style.display = 'none'
+    })
+        
+    </script>
+</body>
+</html>
+
+
